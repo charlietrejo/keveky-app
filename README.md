@@ -1,5 +1,7 @@
 # Keveky App
 
+[![CI](https://github.com/charlietrejo/keveky-app/actions/workflows/ci.yml/badge.svg)](https://github.com/charlietrejo/keveky-app/actions/workflows/ci.yml)
+
 Aplicación web instalable (PWA) para guardar las películas que te recomiendan,
 marcar las que ya viste y dejar que Keveky elija una al azar entre las
 pendientes.
