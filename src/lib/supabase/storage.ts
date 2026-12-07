@@ -12,10 +12,13 @@ export async function uploadCloudAvatar(
 ): Promise<string> {
   const client = getSupabaseClient();
   const blob = await (await fetch(dataUrl)).blob();
+  // Keep the stored Content-Type in sync with the encoded bytes: Safari may
+  // fall back to JPEG when WebP encoding is unavailable.
+  const contentType = /^data:([^;]+);/.exec(dataUrl)?.[1] ?? "image/webp";
   const path = avatarPath(userId);
   const { error } = await client.storage.from(BUCKET).upload(path, blob, {
     upsert: true,
-    contentType: "image/webp",
+    contentType,
     cacheControl: "3600",
   });
   if (error) throw new Error(error.message);

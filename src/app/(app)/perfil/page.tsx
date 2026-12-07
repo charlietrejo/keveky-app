@@ -30,6 +30,7 @@ import { InstallButton } from "@/components/InstallGuide";
 import { Sheet } from "@/components/Sheet";
 import { TextField } from "@/components/TextField";
 import { useToast } from "@/lib/ui/ToastProvider";
+import type { TranslationKey } from "@/i18n/es";
 import type { ThemePreference } from "@/lib/types";
 
 const THEMES: { value: ThemePreference; labelKey: "profile.themeSystem" | "profile.themeLight" | "profile.themeDark"; icon: typeof Sun }[] = [
@@ -105,10 +106,16 @@ export default function ProfilePage() {
       await updateAvatar(file);
       show(t("profile.saved"));
     } catch (error) {
-      if (error instanceof ImageError && error.code === "tooLarge") {
-        show(t("profile.avatarTooLarge"), "error");
+      if (error instanceof ImageError) {
+        const key: TranslationKey =
+          error.code === "tooLarge"
+            ? "profile.avatarTooLarge"
+            : error.code === "decode"
+              ? "profile.avatarDecode"
+              : "profile.avatarInvalid";
+        show(t(key), "error");
       } else {
-        show(t("profile.avatarInvalid"), "error");
+        show(t("errors.generic"), "error");
       }
     } finally {
       setAvatarBusy(false);
@@ -182,7 +189,7 @@ export default function ProfilePage() {
               <input
                 ref={fileRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/*"
                 className="visually-hidden"
                 aria-label={t("profile.changeAvatar")}
                 tabIndex={-1}

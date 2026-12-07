@@ -38,6 +38,29 @@ describe("uploadCloudAvatar", () => {
     );
   });
 
+  it("uploads a JPEG fallback with the matching content type", async () => {
+    const blob = new Blob(["avatar"], { type: "image/jpeg" });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ blob: async () => blob })),
+    );
+    const upload = vi.fn(async () => ({ error: null }));
+    const getPublicUrl = vi.fn(() => ({
+      data: { publicUrl: "https://cdn/avatars/u1/avatar.webp" },
+    }));
+    mocks.client = {
+      storage: { from: vi.fn(() => ({ upload, getPublicUrl })) },
+    };
+
+    await uploadCloudAvatar("u1", "data:image/jpeg;base64,abc");
+
+    expect(upload).toHaveBeenCalledWith("u1/avatar.webp", blob, {
+      upsert: true,
+      contentType: "image/jpeg",
+      cacheControl: "3600",
+    });
+  });
+
   it("throws when the upload fails", async () => {
     vi.stubGlobal(
       "fetch",

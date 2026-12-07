@@ -59,21 +59,33 @@ afterEach(() => {
 });
 
 describe("fileToAvatarDataUrl", () => {
-  it("rejects unsupported image types", async () => {
-    const file = new File(["gif"], "avatar.gif", { type: "image/gif" });
+  it("rejects files that are not images", async () => {
+    const file = new File(["notes"], "notes.txt", { type: "text/plain" });
     await expect(fileToAvatarDataUrl(file)).rejects.toMatchObject({
       name: "ImageError",
       code: "invalidType",
     });
   });
 
-  it("rejects files larger than 4 MB", async () => {
-    const file = new File([new Uint8Array(4 * 1024 * 1024 + 1)], "big.png", {
+  it("rejects files larger than 25 MB", async () => {
+    const file = new File([new Uint8Array(25 * 1024 * 1024 + 1)], "big.png", {
       type: "image/png",
     });
     await expect(fileToAvatarDataUrl(file)).rejects.toMatchObject({
       code: "tooLarge",
     });
+  });
+
+  it("accepts HEIC photos from an iPhone", async () => {
+    vi.stubGlobal("Image", LoadedImage);
+    mockCanvas();
+    const file = new File(["heic-bytes"], "IMG_0001.HEIC", {
+      type: "image/heic",
+    });
+
+    const result = await fileToAvatarDataUrl(file);
+
+    expect(result).toBe("data:image/webp;base64,abc");
   });
 
   it("crops a centred square and encodes a webp data URL", async () => {
@@ -122,6 +134,25 @@ describe("fileToAvatarDataUrl", () => {
 
     await expect(fileToAvatarDataUrl(file)).rejects.toBeInstanceOf(ImageError);
     expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock");
+  });
+
+  it("falls back to JPEG when the canvas cannot encode WebP", async () => {
+    vi.stubGlobal("Image", LoadedImage);
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      drawImage: vi.fn(),
+    } as never);
+    const toDataURL = vi
+      .spyOn(HTMLCanvasElement.prototype, "toDataURL")
+      .mockReturnValueOnce("data:image/png;base64,png")
+      .mockReturnValueOnce("data:image/jpeg;base64,jpg");
+    const file = new File(["image-bytes"], "avatar.jpg", {
+      type: "image/jpeg",
+    });
+
+    const result = await fileToAvatarDataUrl(file);
+
+    expect(result).toBe("data:image/jpeg;base64,jpg");
+    expect(toDataURL).toHaveBeenLastCalledWith("image/jpeg", 0.9);
   });
 });
 
