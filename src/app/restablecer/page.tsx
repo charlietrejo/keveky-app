@@ -87,8 +87,10 @@ export default function RecoverPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
-      <header className="container-page safe-top flex h-14 items-center md:h-18">
-        <Wordmark />
+      <header className="safe-top">
+        <div className="container-page flex h-14 items-center md:h-18">
+          <Wordmark />
+        </div>
       </header>
 
       <main className="container-page flex flex-1 flex-col justify-center pb-16 pt-4">
