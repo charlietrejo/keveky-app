@@ -12,13 +12,17 @@ const ITEMS = [
   { href: "/perfil", key: "nav.profile", icon: UserRound },
 ] as const;
 
+// Profile is reached from the avatar in the top bar, so the mobile rail keeps
+// three destinations plus the Surprise action.
+const BOTTOM_ITEMS = ITEMS.filter((item) => item.href !== "/perfil");
+
 export function BottomNav({ onSurprise }: { onSurprise: () => void }) {
   const pathname = usePathname();
   const { t } = useI18n();
 
   return (
     <nav className="bottom-nav md:hidden" aria-label="Principal">
-      {ITEMS.map((item) => {
+      {BOTTOM_ITEMS.map((item) => {
         const active = pathname === item.href;
         const Icon = item.icon;
         return (

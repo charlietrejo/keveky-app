@@ -585,9 +585,10 @@ rail uses `0.6px` at `10px` to avoid overflow.
   `ink-metadata`. The small `App` stays visible at every breakpoint; there is no dot
   or other glyph between the two words.
 - **Bottom rail (mobile):** fixed, `56px` content height plus
-  `env(safe-area-inset-bottom)`, five slots — **Por ver**, **Vistas**, **Buscar**,
-  **Perfil**, then the green **Sorpréndeme** action in the thumb-reachable last
-  position. Label `10px` / weight `600` / `0.045em` tracking, icon `20px`.
+  `env(safe-area-inset-bottom)`, four slots — **Por ver**, **Vistas**, **Buscar**,
+  then the green **Sorpréndeme** action in the thumb-reachable last position.
+  Profile is not in the rail: it is reached from the avatar in the top bar. Label
+  `10px` / weight `600` / `0.045em` tracking, icon `20px`.
   Active item uses `brand-green`, weight `700`, and a soft `brand-green` pill behind
   the icon; inactive `ink-metadata`. **Sorpréndeme** is the only filled control in
   the rail: a `40px` `brand-green` circle with `on-green` icon, lifted `8px`, a
