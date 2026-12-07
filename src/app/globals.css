@@ -163,6 +163,8 @@
   --layout-sheet-wide: 720px;
   --layout-content: 1180px;
   --gutter: min(3.125%, 1.5rem);
+  /* Breathing room between the iPhone status bar and the top bar content. */
+  --safe-top-gap: 15px;
 
   /* Scrim over poster artwork */
   --scrim: rgba(18, 22, 26, 0.72);
@@ -406,7 +408,7 @@ input[type="submit"],
 }
 
 .safe-top {
-  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-md));
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--safe-top-gap));
 }
 
 .safe-bottom {
