@@ -406,7 +406,7 @@ input[type="submit"],
 }
 
 .safe-top {
-  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-xs));
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-md));
 }
 
 .safe-bottom {

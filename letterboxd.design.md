@@ -768,8 +768,8 @@ color. This section supersedes the geometry values in §3 and §5.
 Icon-only controls are circular at `40–44px`. The active bottom-rail item keeps the
 green label and adds a soft green pill behind the icon, so state is carried by shape,
 weight and color. The bottom rail, sheets and main content padding all consume
-`env(safe-area-inset-bottom)`; top bars consume `env(safe-area-inset-top)` plus an
-`8px` gap (`--space-xs`) so the wordmark never sits against the iPhone status bar or
+`env(safe-area-inset-bottom)`; top bars consume `env(safe-area-inset-top)` plus a
+`12px` gap (`--space-md`) so the wordmark never sits against the iPhone status bar or
 Dynamic Island and the header blur starts below the notch. Header heights live on an
 inner wrapper so the safe-area padding adds to the `56/72px` bar instead of eating it.
 
