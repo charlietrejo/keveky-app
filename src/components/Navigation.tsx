@@ -1,0 +1,57 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Bookmark, CheckCircle2, Search, UserRound } from "lucide-react";
+import { useI18n } from "@/i18n";
+
+const ITEMS = [
+  { href: "/por-ver", key: "nav.pending", icon: Bookmark },
+  { href: "/vistas", key: "nav.watched", icon: CheckCircle2 },
+  { href: "/buscar", key: "nav.search", icon: Search },
+  { href: "/perfil", key: "nav.profile", icon: UserRound },
+] as const;
+
+export function BottomNav() {
+  const pathname = usePathname();
+  const { t } = useI18n();
+
+  return (
+    <nav className="bottom-nav md:hidden" aria-label="Principal">
+      {ITEMS.map((item) => {
+        const active = pathname === item.href;
+        const Icon = item.icon;
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+          >
+            <Icon size={20} strokeWidth={1.75} aria-hidden />
+            <span>{t(item.key)}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function TopNav() {
+  const pathname = usePathname();
+  const { t } = useI18n();
+
+  return (
+    <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
+      {ITEMS.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          className="nav-link"
+          aria-current={pathname === item.href ? "page" : undefined}
+        >
+          {t(item.key)}
+        </Link>
+      ))}
+    </nav>
+  );
+}
