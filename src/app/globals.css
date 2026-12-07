@@ -134,6 +134,9 @@
   --control-gap: 8px;
   --control-font: 15px;
   --control-font-compact: 13px;
+  /* iOS Safari and Chrome Android auto-zoom the page when a text field with a
+     computed font-size below 16px gets focus. Keep form fields at 16px. */
+  --control-font-input: 16px;
   --control-font-weight: 600;
   --control-icon: 20px;
   --control-icon-compact: 18px;
@@ -358,6 +361,24 @@ a:hover {
 
 img {
   max-width: 100%;
+}
+
+/* Mobile browsers zoom the whole page when a focused text field renders below
+   16px. Force the minimum on every native field, including ones without .input. */
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
+
+/* Kill the 300ms double-tap zoom on controls; pinch zoom stays available. */
+a,
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+.chip {
+  touch-action: manipulation;
 }
 
 /* Scrollbars — same cool-blue family as the chrome */
@@ -614,7 +635,7 @@ img {
   border: 1px solid var(--surface-divider);
   border-radius: var(--shape-control);
   font-family: var(--font-body);
-  font-size: var(--control-font);
+  font-size: var(--control-font-input);
   line-height: var(--line-height-lead);
   transition:
     border-color var(--duration-fast) var(--ease-out-expo),

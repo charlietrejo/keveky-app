@@ -618,9 +618,18 @@ signals something already seen.
   strengthens the outline. Tertiary buttons (`.btn-ghost`) remove the outline and use
   text only.
 - **Text inputs:** `surface-elevated` fill, `ink-heading` text, `12px` radius,
-  `48px` min height, `12×16px` padding. Focus ring: `link-active` at 2px.
+  `48px` min height, `12×16px` padding, **`16px` font size minimum**
+  (`--control-font-input`). Focus ring: `link-active` at 2px. The 16px floor is
+  deliberate: iOS Safari and Chrome Android zoom the whole page when a focused
+  text field computes below 16px, and the zoom survives tab navigation. Never
+  override it with a smaller `text-*` utility.
 - **Search input:** full-pill radius, `48px` tall to satisfy touch targets, magnifier
-  icon right, clear button inside.
+  icon right, clear button inside. Same `16px` minimum; the pill shape, not a
+  smaller font, is what keeps it compact.
+- **Touch behavior:** buttons, links, chips and option rows set
+  `touch-action: manipulation` to suppress the double-tap zoom without blocking
+  pinch zoom. `viewport-fit=cover` plus `width=device-width` and `initial-scale=1`
+  stay in `layout.tsx`; never add `user-scalable=no`.
 - **Poster card:** `surface-poster` fill, `14px` radius, `2 / 3` aspect. A subtle
   `surface-divider` hairline replaces the shadow in dark theme; light theme uses the
   canvas-tinted shadow. Meta below the artwork: title `13px`/700 `ink-heading`, year

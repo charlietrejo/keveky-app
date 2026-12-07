@@ -91,7 +91,7 @@ export default function SearchPage() {
         <input
           type="search"
           autoFocus
-          className="input input-search min-h-12 pl-11 text-lead"
+          className="input input-search min-h-12 pl-11"
           placeholder={t("search.placeholder")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
