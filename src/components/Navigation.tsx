@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bookmark, CheckCircle2, Search, UserRound } from "lucide-react";
+import { Bookmark, CheckCircle2, Search, Sparkles, UserRound } from "lucide-react";
 import { useI18n } from "@/i18n";
 
 const ITEMS = [
@@ -12,7 +12,7 @@ const ITEMS = [
   { href: "/perfil", key: "nav.profile", icon: UserRound },
 ] as const;
 
-export function BottomNav() {
+export function BottomNav({ onSurprise }: { onSurprise: () => void }) {
   const pathname = usePathname();
   const { t } = useI18n();
 
@@ -32,6 +32,12 @@ export function BottomNav() {
           </Link>
         );
       })}
+      <button type="button" className="nav-surprise" onClick={onSurprise}>
+        <span className="nav-surprise-circle">
+          <Sparkles size={20} strokeWidth={1.75} aria-hidden />
+        </span>
+        <span>{t("pending.surprise")}</span>
+      </button>
     </nav>
   );
 }

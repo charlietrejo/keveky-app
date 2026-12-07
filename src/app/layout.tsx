@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import { Providers } from "@/app/providers";
 import { ServiceWorker } from "@/components/ServiceWorker";
+import { ViewportLock } from "@/components/ViewportLock";
 import "./globals.css";
 
 const inter = Inter({
@@ -44,6 +45,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   viewportFit: "cover",
   themeColor: "#14181c",
 };
@@ -60,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-dvh flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Providers>{children}</Providers>
+        <ViewportLock />
         <ServiceWorker />
       </body>
     </html>

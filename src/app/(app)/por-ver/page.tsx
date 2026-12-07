@@ -82,7 +82,7 @@ export default function PendingPage() {
                 {t("search.addToPending")}
               </span>
             </Link>
-            <SurpriseButton />
+            <SurpriseButton className="btn btn-primary hidden md:inline-flex" />
           </>
         }
       />

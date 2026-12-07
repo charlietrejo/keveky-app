@@ -8,6 +8,7 @@ import { useI18n } from "@/i18n";
 import { Avatar } from "@/components/Avatar";
 import { Wordmark } from "@/components/Wordmark";
 import { BottomNav, TopNav } from "@/components/Navigation";
+import { RandomPickDialog } from "@/components/RandomPick";
 
 function OfflineBanner() {
   const { t } = useI18n();
@@ -39,6 +40,7 @@ function OfflineBanner() {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   const { t } = useI18n();
+  const [surpriseOpen, setSurpriseOpen] = useState(false);
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
@@ -80,7 +82,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <BottomNav />
+      <BottomNav onSurprise={() => setSurpriseOpen(true)} />
+
+      {surpriseOpen && (
+        <RandomPickDialog onClose={() => setSurpriseOpen(false)} />
+      )}
     </div>
   );
 }

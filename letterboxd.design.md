@@ -585,11 +585,23 @@ rail uses `0.6px` at `10px` to avoid overflow.
   `ink-metadata`. The small `App` stays visible at every breakpoint; there is no dot
   or other glyph between the two words.
 - **Bottom rail (mobile):** fixed, `56px` content height plus
-  `env(safe-area-inset-bottom)`, four items — **Por ver**, **Vistas**, **Buscar**,
-  **Perfil**. Label `10px` / weight `600` / `0.045em` tracking, icon `20px`.
+  `env(safe-area-inset-bottom)`, five slots — **Por ver**, **Vistas**, **Buscar**,
+  **Perfil**, then the green **Sorpréndeme** action in the thumb-reachable last
+  position. Label `10px` / weight `600` / `0.045em` tracking, icon `20px`.
   Active item uses `brand-green`, weight `700`, and a soft `brand-green` pill behind
-  the icon; inactive `ink-metadata`.
+  the icon; inactive `ink-metadata`. **Sorpréndeme** is the only filled control in
+  the rail: a `40px` `brand-green` circle with `on-green` icon, lifted `8px`, a
+  `canvas` ring and `shadow-control` so it reads as the primary action without
+  competing with the active tab. It opens the random-pick sheet from any tab; the
+  desktop header keeps the same action as a pill button.
 - **Page gutters:** `min(3.125%, 1.5rem)`; content max width `1180px`.
+- **Viewport lock:** `width=device-width`, `initial-scale=1`, `maximum-scale=1`,
+  `user-scalable=no`, `viewport-fit=cover`. iOS Safari ignores the meta flags, so
+  `ViewportLock` also cancels WebKit `gesture*` events and two-finger touch moves,
+  and `html`/`body` set `overflow-x: clip` with `overscroll-behavior-x: none`:
+  the app can never be zoomed or panned to empty canvas. One-finger scrolling and
+  the horizontal chip rails keep working. Text fields keep the `16px` floor (§5)
+  so focus never triggers the browser's own zoom.
 - **Poster rails:** horizontal scroll-snap, `15px` gap, cards `140–180px` wide at a
   `2 / 3` ratio. Grid fallback: 2 columns mobile, 3–6 desktop.
 

@@ -317,6 +317,10 @@ html[data-theme="light"] {
 html {
   -webkit-text-size-adjust: 100%;
   background: var(--canvas);
+  /* Lock the page horizontally: a zoomed or overflowing viewport must never be
+     pannable to empty canvas. `clip` keeps position: sticky working. */
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -326,6 +330,7 @@ body {
   font-size: var(--font-size-subtitle);
   line-height: var(--line-height-subtitle);
   min-height: 100dvh;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
@@ -897,14 +902,15 @@ html[data-theme="light"] .poster-frame {
   bottom: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   background: color-mix(in srgb, var(--canvas) 94%, transparent);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--surface-divider);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-.bottom-nav a {
+.bottom-nav a,
+.bottom-nav .nav-surprise {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -920,6 +926,38 @@ html[data-theme="light"] .poster-frame {
   line-height: var(--line-height-caption);
   -webkit-tap-highlight-color: transparent;
   transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.bottom-nav .nav-surprise {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-surprise-circle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: calc(-1 * var(--space-sm));
+  border-radius: var(--shape-badge);
+  background: var(--brand-green-surface);
+  color: var(--on-green);
+  box-shadow:
+    0 0 0 4px var(--canvas),
+    var(--elevation-control);
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.nav-surprise:hover .nav-surprise-circle {
+  background: var(--brand-green-hover);
+}
+
+.nav-surprise:active .nav-surprise-circle {
+  transform: scale(0.94);
+  background: var(--brand-green-active);
 }
 
 .bottom-nav a svg {
